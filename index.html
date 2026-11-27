@@ -33,7 +33,6 @@
       padding-bottom: 60px;
     }
 
-    /* Header Navbar */
     .top-header {
       background: linear-gradient(135deg, var(--bch-navy) 0%, var(--bch-teal) 100%);
       color: #fff;
@@ -46,7 +45,7 @@
       background: #fff;
       padding: 4px 8px;
       border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
     .nav-pill-custom .nav-link {
@@ -68,20 +67,16 @@
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
     }
 
-    /* Cards */
     .modern-card {
       background: var(--bch-card);
       border: none;
       border-radius: 16px;
       box-shadow: 0 4px 18px rgba(15, 76, 117, 0.06);
-      transition: transform 0.2s ease;
     }
 
     .kpi-card {
       border-radius: 16px;
       border: none;
-      overflow: hidden;
-      position: relative;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
     }
 
@@ -115,7 +110,6 @@
       color: var(--bch-teal);
     }
 
-    /* Form parameter cards */
     .param-card {
       background: #f8fbfd;
       border: 1px solid #e1ecf4;
@@ -125,14 +119,19 @@
       height: 100%;
     }
 
+    .param-card.special-card {
+      background: #f6f4ff;
+      border: 1px dashed #9b87f5;
+    }
+
     .param-card.status-pass {
-      border-color: #2ecc71;
-      background: #f2fcf6;
+      border-color: #2ecc71 !important;
+      background: #f2fcf6 !important;
     }
 
     .param-card.status-fail {
-      border-color: #e74c3c;
-      background: #fff5f5;
+      border-color: #e74c3c !important;
+      background: #fff5f5 !important;
     }
 
     .std-badge {
@@ -142,25 +141,13 @@
       border-radius: 20px;
       background: #e8f1f8;
       color: var(--bch-navy);
+      white-space: nowrap;
     }
 
-    .badge-pass {
-      background-color: #d4edda;
-      color: #155724;
-      font-weight: 500;
-    }
-
-    .badge-fail {
-      background-color: #f8d7da;
-      color: #842029;
-      font-weight: 500;
-    }
-
-    .badge-ref {
-      background-color: #e2e8f0;
-      color: #334155;
-      font-weight: 500;
-    }
+    .badge-pass { background-color: #d4edda; color: #155724; font-weight: 500; }
+    .badge-fail { background-color: #f8d7da; color: #842029; font-weight: 500; }
+    .badge-ref  { background-color: #e2e8f0; color: #334155; font-weight: 500; }
+    .badge-special { background-color: #ede9fe; color: #5b21b6; font-weight: 500; }
 
     .btn-bch {
       background: linear-gradient(135deg, var(--bch-navy), var(--bch-teal));
@@ -184,20 +171,20 @@
     }
 
     .table tbody td {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       vertical-align: middle;
     }
 
     .chart-wrapper {
       position: relative;
-      height: 340px;
+      height: 350px;
       width: 100%;
     }
 
     .loading-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(3px);
       z-index: 9999;
       display: none;
@@ -209,7 +196,7 @@
     @media (max-width: 768px) {
       .brand-title { font-size: 1rem; }
       .brand-sub { font-size: 0.72rem; }
-      .chart-wrapper { height: 270px; }
+      .chart-wrapper { height: 280px; }
     }
   </style>
 </head>
@@ -264,7 +251,7 @@
           <h6 class="section-title mb-0">
             <i class="fa-solid fa-filter"></i> ตัวกรองข้อมูล (ปีงบประมาณ พ.ค. – เม.ย. ค.ศ.)
           </h6>
-          <div class="d-flex gap-2">
+          <div class="d-flex flex-wrap gap-2">
             <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="resetFilters()">
               <i class="fa-solid fa-rotate-left me-1"></i> ล้างตัวกรอง
             </button>
@@ -308,6 +295,7 @@
               <option value="น้ำดี">น้ำดี (ประปาต้นทาง)</option>
               <option value="น้ำประปา">น้ำประปา (จุดใช้งาน)</option>
               <option value="น้ำดื่ม">น้ำดื่ม (ตู้น้ำดื่ม)</option>
+              <option value="Cooling Tower">Cooling Tower</option>
             </select>
           </div>
           <div class="col-6 col-md-6 col-lg-3">
@@ -329,6 +317,18 @@
             <label class="form-label small fw-medium mb-1"><i class="fa-solid fa-vial text-warning me-1"></i>เลขที่ผล</label>
             <input type="text" id="filterSearchNo" class="form-control form-control-sm" placeholder="ค้นหา..." oninput="applyFilters()">
           </div>
+        </div>
+
+        <!-- Quick Toggle for Special Tests -->
+        <div class="d-flex flex-wrap align-items-center justify-content-between mt-3 pt-2 border-top gap-2">
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" id="filterSpecialOnly" onchange="applyFilters()">
+            <label class="form-check-label small fw-medium text-secondary" for="filterSpecialOnly">
+              <i class="fa-solid fa-bacteria text-purple me-1" style="color:#6f42c1;"></i>
+              แสดงเฉพาะรายการตรวจพิเศษ (E. Coli / ไข่หนอนพยาธิ / Legionella spp.)
+            </label>
+          </div>
+          <small class="text-muted" id="filterCountInfo"></small>
         </div>
       </div>
 
@@ -401,7 +401,7 @@
                 <i class="fa-solid fa-chart-area"></i> แนวโน้มค่าพารามิเตอร์รายเดือน (May – Apr)
               </h6>
               <div class="d-flex align-items-center gap-2">
-                <label class="small text-muted mb-0">เลือกพารามิเตอร์:</label>
+                <label class="small text-muted mb-0">พารามิเตอร์:</label>
                 <select id="chartParamSelect" class="form-select form-select-sm" style="width: auto;" onchange="renderCharts()">
                   <option value="BOD5">BOD5 (mg/L) [STD < 20]</option>
                   <option value="pH">pH [STD 5.5 - 9.0]</option>
@@ -414,6 +414,7 @@
                   <option value="ChlorineResidual">Chlorine Residual (mg/L) [STD 0.5 - 1.0]</option>
                   <option value="TotalColiform">Total Coliform (MPN/100ml)</option>
                   <option value="FecalColiform">Fecal Coliform (MPN/100ml) [STD < 1,000]</option>
+                  <option value="EColi">E. Coli (/100ml) [STD < 1,000]</option>
                 </select>
               </div>
             </div>
@@ -422,7 +423,7 @@
             </div>
             <div class="small text-muted mt-2">
               <i class="fa-solid fa-circle-info text-info me-1"></i>
-              หมายเหตุ: กรณีผลวิเคราะห์ระบุเครื่องหมาย <code><</code> (ค่าต่ำสุดที่ตรวจวัดได้) กราฟจะแสดงค่าที่ระดับ Detection Limit และแสดงค่าจริงในกล่อง Tooltip
+              เมื่อเลือก "ทุกปีงบประมาณ" กราฟจะแยกเส้นตามจุดเก็บและปีงบฯ เพื่อให้เทียบแนวโน้มข้ามปีได้ (ค่าที่มี <code><</code> หรือ <code>></code> จะแสดงค่าจริงใน Tooltip)
             </div>
           </div>
         </div>
@@ -432,10 +433,10 @@
             <h6 class="section-title mb-3">
               <i class="fa-solid fa-chart-pie"></i> สัดส่วนผลการตรวจตามสถานะ
             </h6>
-            <div class="chart-wrapper flex-grow-1" style="height: 250px;">
+            <div class="chart-wrapper flex-grow-1" style="height: 240px;">
               <canvas id="statusChart"></canvas>
             </div>
-            <div id="alertSummaryBox" class="mt-3 p-2 rounded-3 bg-light small"></div>
+            <div id="alertSummaryBox" class="mt-3 p-2 rounded-3 bg-light small" style="max-height: 145px; overflow-y: auto;"></div>
           </div>
         </div>
       </div>
@@ -481,7 +482,7 @@
             <h5 class="section-title mb-1" id="formHeading">
               <i class="fa-solid fa-file-medical"></i> บันทึกรายงานผลวิเคราะห์คุณภาพน้ำ
             </h5>
-            <small class="text-muted">อ้างอิงแบบฟอร์มรายงานผลวิเคราะห์ (Analysis Report) โรงพยาบาลกรุงเทพคริสเตียน</small>
+            <small class="text-muted">รองรับน้ำทิ้ง, น้ำดี, น้ำประปา, น้ำดื่ม, Cooling Tower และตรวจพิเศษ (E. Coli / ไข่หนอนพยาธิ)</small>
           </div>
           <button class="btn btn-sm btn-outline-secondary rounded-pill px-3" onclick="switchView('dashboard')">
             <i class="fa-solid fa-arrow-left me-1"></i> กลับหน้า Dashboard
@@ -504,6 +505,7 @@
                   <option value="น้ำดี">น้ำดี (ประปาต้นทาง)</option>
                   <option value="น้ำประปา">น้ำประปา (จุดใช้งาน)</option>
                   <option value="น้ำดื่ม">น้ำดื่ม (ตู้น้ำดื่ม)</option>
+                  <option value="Cooling Tower">Cooling Tower</option>
                 </select>
               </div>
               <div class="col-md-5">
@@ -518,8 +520,8 @@
 
               <div class="col-6 col-md-3">
                 <label class="form-label small fw-medium">วันที่เก็บตัวอย่าง (ค.ศ.) <span class="text-danger">*</span></label>
-                <input type="date" id="f_SamplingDate" class="form-control" required onchange="updateFYPreview()">
-                <small class="text-info fw-medium" id="fyPreviewText"></small>
+                <input type="date" id="f_SamplingDate" class="form-control" required onchange="onSamplingDateChange()">
+                <small class="text-info fw-medium d-block mt-1" id="fyPreviewText"></small>
               </div>
               <div class="col-6 col-md-2">
                 <label class="form-label small fw-medium">เวลาที่เก็บ</label>
@@ -540,7 +542,11 @@
               </div>
               <div class="col-6 col-md-3">
                 <label class="form-label small fw-medium">ผู้เก็บตัวอย่าง (Sampling By)</label>
-                <input type="text" id="f_SamplingBy" class="form-control" value="อาทิตย์ โพนสงคราม">
+                <input type="text" id="f_SamplingBy" class="form-control" list="samplerOptions" value="อาทิตย์ โพนสงคราม">
+                <datalist id="samplerOptions">
+                  <option value="อาทิตย์ โพนสงคราม">
+                  <option value="ยุทธภูมิ ปานดี">
+                </datalist>
               </div>
               <div class="col-6 col-md-2">
                 <label class="form-label small fw-medium">วิธีการเก็บ</label>
@@ -563,14 +569,14 @@
           <div class="mb-4">
             <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
               <h6 class="fw-semibold text-primary mb-0">
-                <i class="fa-solid fa-microscope me-2"></i>ส่วนที่ 2: ผลการตรวจวิเคราะห์ (กรอกตามใบรายงาน รองรับเครื่องหมาย <)
+                <i class="fa-solid fa-microscope me-2"></i>ส่วนที่ 2: ผลการตรวจวิเคราะห์ (รองรับ <code><</code>, <code>></code>, <code>N.D.</code>, <code>ไม่พบเชื้อ</code>)
               </h6>
               <div id="liveComplianceBadge"></div>
             </div>
 
             <div class="row g-3" id="paramsContainer">
               <!-- Appearance (ทุกประเภท) -->
-              <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater,น้ำดี,น้ำประปา,น้ำดื่ม">
+              <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater,น้ำดี,น้ำประปา,น้ำดื่ม,Cooling Tower">
                 <div class="param-card">
                   <div class="d-flex justify-content-between align-items-center mb-1">
                     <label class="form-label small fw-semibold mb-0">Appearance (ลักษณะ)</label>
@@ -579,9 +585,11 @@
                   <input type="text" id="f_Appearance" class="form-control form-control-sm" list="appearanceOptions" placeholder="เช่น ใส, เหลืองขุ่น">
                   <datalist id="appearanceOptions">
                     <option value="ใส">
+                    <option value="เหลืองใส">
+                    <option value="เหลืองใส ตะกอน">
                     <option value="เหลืองขุ่น">
-                    <option value="ขุ่นเล็กน้อย">
-                    <option value="สีเหลืองอ่อน">
+                    <option value="เหลืองขุ่น ตะกอน">
+                    <option value="เหลืองใสตะกอน">
                   </datalist>
                 </div>
               </div>
@@ -591,10 +599,10 @@
                 <div class="param-card" id="card_pH">
                   <div class="d-flex justify-content-between align-items-center mb-1">
                     <label class="form-label small fw-semibold mb-0">@pH</label>
-                    <span class="std-badge">STD: 5.5 - 9.0</span>
+                    <span class="std-badge" id="std_pH">STD: 5.5 - 9.0</span>
                   </div>
                   <div class="input-group input-group-sm">
-                    <input type="text" id="f_pH" class="form-control" placeholder="เช่น 7.3" oninput="evaluateLiveCompliance()">
+                    <input type="text" id="f_pH" class="form-control" placeholder="เช่น 7.3 หรือ > 9.0" oninput="evaluateLiveCompliance()">
                     <span class="input-group-text">at</span>
                     <input type="text" id="f_TempC" class="form-control" placeholder="°C" style="max-width:65px;">
                   </div>
@@ -602,7 +610,7 @@
                 </div>
               </div>
 
-              <!-- BOD5 (Wastewater) -->
+              <!-- BOD5 -->
               <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater">
                 <div class="param-card" id="card_BOD5">
                   <div class="d-flex justify-content-between align-items-center mb-1">
@@ -614,7 +622,7 @@
                 </div>
               </div>
 
-              <!-- TSS (Wastewater) -->
+              <!-- TSS -->
               <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater">
                 <div class="param-card" id="card_TSS">
                   <div class="d-flex justify-content-between align-items-center mb-1">
@@ -626,7 +634,7 @@
                 </div>
               </div>
 
-              <!-- TDS (Wastewater, น้ำดี) -->
+              <!-- TDS -->
               <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater,น้ำดี">
                 <div class="param-card" id="card_TDS">
                   <div class="d-flex justify-content-between align-items-center mb-1">
@@ -638,7 +646,7 @@
                 </div>
               </div>
 
-              <!-- Sulfide (Wastewater) -->
+              <!-- Sulfide -->
               <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater">
                 <div class="param-card" id="card_Sulfide">
                   <div class="d-flex justify-content-between align-items-center mb-1">
@@ -650,7 +658,7 @@
                 </div>
               </div>
 
-              <!-- TKN (Wastewater) -->
+              <!-- TKN -->
               <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater">
                 <div class="param-card" id="card_TKN">
                   <div class="d-flex justify-content-between align-items-center mb-1">
@@ -662,7 +670,7 @@
                 </div>
               </div>
 
-              <!-- Oil & Grease (Wastewater) -->
+              <!-- Oil & Grease -->
               <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater">
                 <div class="param-card" id="card_OilGrease">
                   <div class="d-flex justify-content-between align-items-center mb-1">
@@ -674,7 +682,7 @@
                 </div>
               </div>
 
-              <!-- COD (Wastewater) -->
+              <!-- COD -->
               <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater">
                 <div class="param-card" id="card_COD">
                   <div class="d-flex justify-content-between align-items-center mb-1">
@@ -685,19 +693,19 @@
                 </div>
               </div>
 
-              <!-- Chlorine Residual (Wastewater) -->
+              <!-- Chlorine Residual -->
               <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater">
                 <div class="param-card" id="card_ChlorineResidual">
                   <div class="d-flex justify-content-between align-items-center mb-1">
                     <label class="form-label small fw-semibold mb-0">Chlorine, Residual (mg/L)</label>
                     <span class="std-badge">STD: 0.5 - 1.0</span>
                   </div>
-                  <input type="text" id="f_ChlorineResidual" class="form-control form-control-sm" placeholder="เช่น 0.10 หรือ 1.0" oninput="evaluateLiveCompliance()">
+                  <input type="text" id="f_ChlorineResidual" class="form-control form-control-sm" placeholder="เช่น 0.50 หรือ > 2.0" oninput="evaluateLiveCompliance()">
                   <div class="small mt-1" id="msg_ChlorineResidual"></div>
                 </div>
               </div>
 
-              <!-- Total Coliform (Wastewater, น้ำประปา, น้ำดื่ม) -->
+              <!-- Total Coliform -->
               <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater,น้ำประปา,น้ำดื่ม">
                 <div class="param-card" id="card_TotalColiform">
                   <div class="d-flex justify-content-between align-items-center mb-1">
@@ -709,7 +717,7 @@
                 </div>
               </div>
 
-              <!-- Fecal Coliform (Wastewater) -->
+              <!-- Fecal Coliform -->
               <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater">
                 <div class="param-card" id="card_FecalColiform">
                   <div class="d-flex justify-content-between align-items-center mb-1">
@@ -718,6 +726,50 @@
                   </div>
                   <input type="text" id="f_FecalColiform" class="form-control form-control-sm" placeholder="เช่น 980 หรือ < 1.8" oninput="evaluateLiveCompliance()">
                   <div class="small mt-1" id="msg_FecalColiform"></div>
+                </div>
+              </div>
+
+              <!-- [NEW] Special Test: E. Coli (Wastewater) -->
+              <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater">
+                <div class="param-card special-card" id="card_EColi">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label small fw-semibold mb-0"><i class="fa-solid fa-star text-warning me-1"></i>E. Coli (/100ml)</label>
+                    <span class="std-badge">STD: < 1,000</span>
+                  </div>
+                  <input type="text" id="f_EColi" class="form-control form-control-sm" placeholder="ตรวจพิเศษ เช่น < 1.8" oninput="evaluateLiveCompliance()">
+                  <div class="small mt-1" id="msg_EColi"></div>
+                </div>
+              </div>
+
+              <!-- [NEW] Special Test: ไข่หนอนพยาธิ (Wastewater) -->
+              <div class="col-6 col-md-4 col-lg-3 param-group" data-types="Wastewater">
+                <div class="param-card special-card" id="card_HelminthEggs">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label small fw-semibold mb-0"><i class="fa-solid fa-star text-warning me-1"></i>ไข่หนอนพยาธิ (eggs/L)</label>
+                    <span class="std-badge">STD: < 1</span>
+                  </div>
+                  <input type="text" id="f_HelminthEggs" class="form-control form-control-sm" list="helminthOptions" placeholder="ตรวจพิเศษ เช่น N.D." oninput="evaluateLiveCompliance()">
+                  <datalist id="helminthOptions">
+                    <option value="N.D.">
+                    <option value="ไม่พบ">
+                  </datalist>
+                  <div class="small mt-1" id="msg_HelminthEggs"></div>
+                </div>
+              </div>
+
+              <!-- [NEW] Special Test: Legionella spp. (Cooling Tower) -->
+              <div class="col-6 col-md-4 col-lg-4 param-group" data-types="Cooling Tower">
+                <div class="param-card special-card" id="card_Legionella">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label class="form-label small fw-semibold mb-0"><i class="fa-solid fa-bacteria text-primary me-1"></i>Legionella spp. (CFU/L)</label>
+                    <span class="std-badge">STD: ไม่พบเชื้อ</span>
+                  </div>
+                  <input type="text" id="f_Legionella" class="form-control form-control-sm" list="legionellaOptions" placeholder="เช่น ไม่พบเชื้อ" oninput="evaluateLiveCompliance()">
+                  <datalist id="legionellaOptions">
+                    <option value="ไม่พบเชื้อ">
+                    <option value="พบเชื้อ">
+                  </datalist>
+                  <div class="small mt-1" id="msg_Legionella"></div>
                 </div>
               </div>
             </div>
@@ -782,28 +834,28 @@
     // =========================================================================
     const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyQ2xdnHd13Km0crU3YfwpcibjmdZdcj_gzyJZTq5AFGBZps6kEzOMavgBV1wSnsjd-/exec';
 
-    // จุดเก็บตัวอย่างมาตรฐานตามเอกสารแนบ แยกตามประเภทน้ำ
-    const LOCATIONS_BY_TYPE = {
+    // จุดเก็บตัวอย่างพื้นฐาน (ระบบจะดึงจุดอื่นๆ ที่มีอยู่ใน Google Sheets มารวมให้อัตโนมัติ)
+    const DEFAULT_LOCATIONS = {
       'Wastewater': [
         'Effluent อาคารหมอบรัดเลย์',
         'Effluent อาคารหมอแวลส์'
       ],
-      'น้ำดี': [
-        'ประปา'
-      ],
+      'น้ำดี': ['ประปา'],
       'น้ำประปา': [
         'อ่างล้างมือ ห้องล้างกล้อง แผนกห้องผ่าตัด อาคารหมอบรัดเลย์ ชั้น 3',
-        'อ่างล้างมือ แผนกจ่ายกลาง อาคารหมอแวลส์ ชั้นใต้ดิน'
+        'อ่างล้างมือ แผนกจ่ายกลาง ชั้นใต้ดิน อาคารหมอแวลส์',
+        'อ่างล้างมือ แผนกโภชนาการ ชั้น 1 อาคารหอพัก 9 ชั้น',
+        'อ่างล้างมือ แผนก ICU3 อาคารหมอบรัดเลย์ ชั้น 3'
       ],
       'น้ำดื่ม': [
         'ตู้น้ำดื่ม โถงนั่งรอ แผนก OPD. ศัลยกรรมกระดูก อาคารหมอบรัดเลย์ ชั้น 2',
         'ตู้น้ำดื่ม โถงทางเดิน แผนก OPD. อายุรกรรม อาคารหมอบรัดเลย์ ชั้น 2',
         'ตู้น้ำดื่ม แผนกจักษุ อาคารหมอบรัดเลย์ ชั้น 7',
         'ตู้น้ำดื่ม แผนกแวลส์ 15 อาคารหมอแวลส์ ชั้น 15'
-      ]
+      ],
+      'Cooling Tower': ['Cooling Tower']
     };
 
-    // ลำดับเดือนในปีงบประมาณ (พ.ค. - เม.ย.)
     const FY_MONTHS = [
       { code: '05', label: 'May' }, { code: '06', label: 'Jun' },
       { code: '07', label: 'Jul' }, { code: '08', label: 'Aug' },
@@ -813,19 +865,21 @@
       { code: '03', label: 'Mar' }, { code: '04', label: 'Apr' }
     ];
 
-    // ค่ามาตรฐาน (ใช้ตรวจผ่าน/ไม่ผ่าน และวาดเส้นประบนกราฟ)
     const STANDARDS = {
-      pH:               { label: 'pH', min: 5.5, max: 9.0, unit: '', types: ['Wastewater'] },
-      BOD5:             { label: 'BOD5', max: 20, strictLess: true, unit: 'mg/L', types: ['Wastewater'] },
-      TSS:              { label: 'TSS', max: 30, strictLess: true, unit: 'mg/L', types: ['Wastewater'] },
-      TDS:              { label: 'TDS', max: 1000, strictLess: true, unit: 'mg/L', types: ['Wastewater'] },
-      Sulfide:          { label: 'Sulfide', max: 1.0, strictLess: true, unit: 'mg/L', types: ['Wastewater'] },
-      TKN:              { label: 'TKN', max: 35, strictLess: true, unit: 'mg/L N', types: ['Wastewater'] },
-      OilGrease:        { label: 'Oil & Grease', max: 20, strictLess: true, unit: 'mg/L', types: ['Wastewater'] },
-      COD:              { label: 'COD', unit: 'mg/L', types: ['Wastewater'] },
-      ChlorineResidual: { label: 'Chlorine Residual', min: 0.5, max: 1.0, unit: 'mg/L', types: ['Wastewater'] },
-      TotalColiform:    { label: 'Total Coliform', maxWastewater: 5000, maxClean: 2.2, strictLess: true, unit: 'MPN/100ml', types: ['Wastewater', 'น้ำประปา', 'น้ำดื่ม'] },
-      FecalColiform:    { label: 'Fecal Coliform', max: 1000, strictLess: true, unit: 'MPN/100ml', types: ['Wastewater'] }
+      pH:               { label: 'pH', min: 5.5, minOld: 5.0, max: 9.0, unit: '' },
+      BOD5:             { label: 'BOD5', max: 20, unit: 'mg/L' },
+      TSS:              { label: 'TSS', max: 30, unit: 'mg/L' },
+      TDS:              { label: 'TDS', max: 1000, maxOld: 500, unit: 'mg/L' },
+      Sulfide:          { label: 'Sulfide', max: 1.0, unit: 'mg/L' },
+      TKN:              { label: 'TKN', max: 35, unit: 'mg/L N' },
+      OilGrease:        { label: 'Oil & Grease', max: 20, unit: 'mg/L' },
+      COD:              { label: 'COD', unit: 'mg/L' },
+      ChlorineResidual: { label: 'Chlorine Residual', min: 0.5, max: 1.0, unit: 'mg/L' },
+      TotalColiform:    { label: 'Total Coliform', maxWastewater: 5000, maxClean: 2.2, unit: 'MPN/100ml' },
+      FecalColiform:    { label: 'Fecal Coliform', max: 1000, unit: 'MPN/100ml' },
+      EColi:            { label: 'E. Coli', max: 1000, unit: '/100ml' },
+      HelminthEggs:     { label: 'ไข่หนอนพยาธิ', max: 1, unit: 'eggs/L' },
+      Legionella:       { label: 'Legionella spp.', unit: 'CFU/L' }
     };
 
     let allRecords = [];
@@ -841,7 +895,7 @@
       const today = new Date().toISOString().split('T')[0];
       document.getElementById('f_SamplingDate').value = today;
       document.getElementById('f_ReceivedDate').value = today;
-      updateFYPreview();
+      onSamplingDateChange();
       onFormTypeChange();
       loadData();
     });
@@ -858,12 +912,14 @@
       document.getElementById('nav-form').classList.toggle('active', view === 'form');
       if (view === 'dashboard') {
         renderCharts();
+      } else {
+        populateFormLocations(document.getElementById('f_SampleType').value);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     // =========================================================================
-    // FISCAL YEAR & LAB VALUE PARSING HELPERS
+    // HELPERS: FISCAL YEAR, STANDARD ERA, LAB VALUE PARSING
     // =========================================================================
     function calcFiscalYear(dateStr) {
       if (!dateStr) return '';
@@ -877,6 +933,21 @@
       return dateStr.substring(5, 7);
     }
 
+    // ประกาศ ทส. พ.ศ. 2567 บังคับใช้ตั้งแต่ 27 ส.ค. 2024
+    function isOldStandardDate(dateStr) {
+      return Boolean(dateStr && dateStr < '2024-08-27');
+    }
+
+    function isSpecialTestRecord(r) {
+      return Boolean(
+        r.SampleType === 'Cooling Tower' ||
+        (r.EColi && r.EColi.trim() !== '') ||
+        (r.HelminthEggs && r.HelminthEggs.trim() !== '') ||
+        (r.Legionella && r.Legionella.trim() !== '') ||
+        (r.Note && (r.Note.includes('ไข่หนอน') || r.Note.includes('Legionella') || r.Note.includes('E. Coli')))
+      );
+    }
+
     function parseLabValue(raw) {
       if (raw === null || raw === undefined) return null;
       const str = String(raw).trim().replace(/,/g, '').replace(/\*/g, '');
@@ -888,46 +959,93 @@
       return { raw: String(raw).trim(), value: cleanNum, isLess, isGreater };
     }
 
-    function checkSingleParam(paramKey, rawVal, sampleType) {
-      const parsed = parseLabValue(rawVal);
-      if (!parsed) return { status: 'empty' };
-
+    function checkSingleParam(paramKey, rawVal, sampleType, samplingDate = '') {
+      const str = String(rawVal || '').trim();
+      if (!str) return { status: 'empty' };
       if (sampleType === 'น้ำดี') return { status: 'ref' };
+
+      const lower = str.toLowerCase();
+      const isND = ['n.d.', 'nd', 'ไม่พบ', 'ไม่พบเชื้อ', 'not detected', 'negative'].includes(lower);
+
+      // 1. Legionella spp. (Cooling Tower)
+      if (paramKey === 'Legionella') {
+        if (isND) return { status: 'pass', text: 'ผ่านเกณฑ์ (ไม่พบเชื้อ)' };
+        if (lower.includes('ไม่พบ')) return { status: 'pass', text: 'ผ่านเกณฑ์' };
+        if (lower.includes('พบ') || lower.includes('positive') || lower.includes('detected')) {
+          return { status: 'fail', text: 'พบเชื้อ (เกินเกณฑ์)' };
+        }
+        const p = parseLabValue(str);
+        if (p) {
+          const pass = p.isLess || p.value === 0;
+          return { status: pass ? 'pass' : 'fail', text: pass ? 'ผ่านเกณฑ์' : 'พบเชื้อ (เกินเกณฑ์)' };
+        }
+        return { status: 'ref' };
+      }
+
+      // 2. ไข่หนอนพยาธิ (Wastewater, STD < 1 eggs/L)
+      if (paramKey === 'HelminthEggs') {
+        if (isND || lower.includes('ไม่พบ')) return { status: 'pass', text: 'ผ่านเกณฑ์ (ไม่พบ)' };
+        const p = parseLabValue(str);
+        if (!p) return { status: 'fail', text: 'ตรวจสอบผล (เกณฑ์ < 1)' };
+        if (p.isGreater && p.value >= 1) return { status: 'fail', text: 'เกินเกณฑ์ (< 1)' };
+        const pass = p.isLess ? (p.value <= 1) : (p.value < 1);
+        return { status: pass ? 'pass' : 'fail', text: pass ? 'ผ่านเกณฑ์' : 'เกินเกณฑ์ (< 1)' };
+      }
+
+      const parsed = parseLabValue(str);
+      if (!parsed) return { status: 'ref' };
+
       const std = STANDARDS[paramKey];
       if (!std) return { status: 'ref' };
 
+      // 3. Total Coliform (เกณฑ์ต่างกันตามประเภทน้ำ)
       if (paramKey === 'TotalColiform') {
         const limit = sampleType === 'Wastewater' ? std.maxWastewater : std.maxClean;
+        if (parsed.isGreater && parsed.value >= limit) {
+          return { status: 'fail', text: `เกินเกณฑ์ (< ${limit.toLocaleString()})` };
+        }
         const pass = parsed.isLess ? (parsed.value <= limit) : (parsed.value < limit);
         return { status: pass ? 'pass' : 'fail', text: pass ? 'ผ่านเกณฑ์' : `เกินเกณฑ์ (< ${limit.toLocaleString()})` };
       }
 
       if (sampleType !== 'Wastewater') return { status: 'ref' };
 
-      if (std.min !== undefined && std.max !== undefined) {
-        if (parsed.isLess && parsed.value <= std.min) {
-          return { status: 'fail', text: `ต่ำกว่าเกณฑ์ (${std.min}-${std.max})` };
+      const oldEra = isOldStandardDate(samplingDate);
+      const minVal = (paramKey === 'pH' && oldEra) ? std.minOld : std.min;
+      const maxVal = (paramKey === 'TDS' && oldEra) ? std.maxOld : std.max;
+
+      // 4. Range check (pH, Chlorine Residual) — รองรับทั้ง < และ >
+      if (minVal !== undefined && maxVal !== undefined) {
+        if (parsed.isGreater && parsed.value >= maxVal) {
+          return { status: 'fail', text: `เกินเกณฑ์ (${minVal}-${maxVal})` };
         }
-        const pass = parsed.value >= std.min && parsed.value <= std.max;
-        return { status: pass ? 'pass' : 'fail', text: pass ? 'ผ่านเกณฑ์' : `นอกเกณฑ์ (${std.min}-${std.max})` };
+        if (parsed.isLess && parsed.value <= minVal) {
+          return { status: 'fail', text: `ต่ำกว่าเกณฑ์ (${minVal}-${maxVal})` };
+        }
+        const pass = parsed.value >= minVal && parsed.value <= maxVal;
+        return { status: pass ? 'pass' : 'fail', text: pass ? 'ผ่านเกณฑ์' : `นอกเกณฑ์ (${minVal}-${maxVal})` };
       }
 
-      if (std.max !== undefined) {
-        const pass = parsed.isLess ? (parsed.value <= std.max) : (parsed.value < std.max);
-        return { status: pass ? 'pass' : 'fail', text: pass ? 'ผ่านเกณฑ์' : `เกินเกณฑ์ (< ${std.max.toLocaleString()})` };
+      // 5. Upper limit check (BOD5, TSS, TDS, Sulfide, TKN, OilGrease, FecalColiform, EColi)
+      if (maxVal !== undefined) {
+        if (parsed.isGreater && parsed.value >= maxVal) {
+          return { status: 'fail', text: `เกินเกณฑ์ (< ${maxVal.toLocaleString()})` };
+        }
+        const pass = parsed.isLess ? (parsed.value <= maxVal) : (parsed.value < maxVal);
+        return { status: pass ? 'pass' : 'fail', text: pass ? 'ผ่านเกณฑ์' : `เกินเกณฑ์ (< ${maxVal.toLocaleString()})` };
       }
 
       return { status: 'ref' };
     }
 
     // =========================================================================
-    // LOAD DATA FROM GAS
+    // DATA LOADING
     // =========================================================================
     async function loadData() {
       if (GAS_API_URL.includes('YOUR_DEPLOYED_SCRIPT_ID')) {
-        // โหมดตัวอย่างกรณีผู้ใช้ยังไม่ได้ใส่ URL ของ Apps Script
-        allRecords = getDemoOct2026Data();
+        allRecords = getDemoData();
         populateFilterOptions();
+        populateFormLocations(document.getElementById('f_SampleType').value);
         applyFilters();
         return;
       }
@@ -939,6 +1057,7 @@
         if (json.status === 'success') {
           allRecords = json.data || [];
           populateFilterOptions();
+          populateFormLocations(document.getElementById('f_SampleType').value);
           applyFilters();
         } else {
           throw new Error(json.message || 'ไม่สามารถดึงข้อมูลได้');
@@ -954,7 +1073,6 @@
     // FILTERS & DASHBOARD RENDERING
     // =========================================================================
     function populateFilterOptions() {
-      // Fiscal Years
       const fySet = new Set(allRecords.map(r => r.FiscalYear || calcFiscalYear(r.SamplingDate)).filter(Boolean));
       const currentFY = calcFiscalYear(new Date().toISOString().split('T')[0]);
       fySet.add(currentFY);
@@ -987,15 +1105,16 @@
 
       const locSet = new Set();
       if (type === 'ALL') {
-        Object.values(LOCATIONS_BY_TYPE).flat().forEach(l => locSet.add(l));
+        Object.values(DEFAULT_LOCATIONS).flat().forEach(l => locSet.add(l));
         allRecords.forEach(r => { if (r.SamplingLocation) locSet.add(r.SamplingLocation); });
       } else {
-        (LOCATIONS_BY_TYPE[type] || []).forEach(l => locSet.add(l));
+        (DEFAULT_LOCATIONS[type] || []).forEach(l => locSet.add(l));
         allRecords.filter(r => r.SampleType === type).forEach(r => { if (r.SamplingLocation) locSet.add(r.SamplingLocation); });
       }
 
-      locSelect.innerHTML = `<option value="ALL">ทุกจุดเก็บตัวอย่าง</option>` +
-        Array.from(locSet).map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
+      const sortedLocs = Array.from(locSet).sort((a, b) => a.localeCompare(b, 'th'));
+      locSelect.innerHTML = `<option value="ALL">ทุกจุดเก็บตัวอย่าง (${sortedLocs.length} จุด)</option>` +
+        sortedLocs.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
 
       if ([...locSelect.options].some(o => o.value === prevLoc)) {
         locSelect.value = prevLoc;
@@ -1006,6 +1125,7 @@
       document.getElementById('filterFY').value = 'ALL';
       document.getElementById('filterMonth').value = 'ALL';
       document.getElementById('filterType').value = 'ALL';
+      document.getElementById('filterSpecialOnly').checked = false;
       updateFilterLocations();
       document.getElementById('filterLocation').value = 'ALL';
       document.getElementById('filterStatus').value = 'ALL';
@@ -1020,6 +1140,7 @@
       const loc = document.getElementById('filterLocation').value;
       const status = document.getElementById('filterStatus').value;
       const searchNo = document.getElementById('filterSearchNo').value.trim().toLowerCase();
+      const specialOnly = document.getElementById('filterSpecialOnly').checked;
 
       filteredRecords = allRecords.filter(r => {
         const rFY = r.FiscalYear || calcFiscalYear(r.SamplingDate);
@@ -1030,9 +1151,11 @@
         if (loc !== 'ALL' && r.SamplingLocation !== loc) return false;
         if (status !== 'ALL' && r.OverallStatus !== status) return false;
         if (searchNo && !(r.AnalysisNo || '').toLowerCase().includes(searchNo)) return false;
+        if (specialOnly && !isSpecialTestRecord(r)) return false;
         return true;
       });
 
+      document.getElementById('filterCountInfo').textContent = `แสดง ${filteredRecords.length.toLocaleString()} จากทั้งหมด ${allRecords.length.toLocaleString()} รายการ`;
       renderKPIs(fy);
       renderCharts();
       renderTable();
@@ -1051,16 +1174,19 @@
       document.getElementById('kpiRate').textContent = rate + '%';
       document.getElementById('kpiFYLabel').textContent = fy === 'ALL' ? 'ทุกปีงบประมาณ' : `FY ${fy} (May ${fy} - Apr ${Number(fy) + 1})`;
 
-      // Alert Summary Box
-      const failList = filteredRecords.filter(r => r.OverallStatus === 'เกินมาตรฐาน');
+      const failList = filteredRecords
+        .filter(r => r.OverallStatus === 'เกินมาตรฐาน')
+        .sort((a, b) => (b.SamplingDate || '').localeCompare(a.SamplingDate || ''));
+
       const alertBox = document.getElementById('alertSummaryBox');
       if (failList.length === 0) {
         alertBox.innerHTML = `<div class="text-success"><i class="fa-solid fa-circle-check me-1"></i> ไม่พบรายการเกินมาตรฐานในเงื่อนไขที่เลือก</div>`;
       } else {
-        const items = failList.slice(0, 4).map(r =>
+        const items = failList.slice(0, 8).map(r =>
           `<div class="text-danger mb-1"><i class="fa-solid fa-circle-exclamation me-1"></i><strong>${escapeHtml(r.SamplingLocation)}</strong> (${r.SamplingDate}): ${escapeHtml(r.FailedParams || 'เกินเกณฑ์')}</div>`
         ).join('');
-        alertBox.innerHTML = `<div class="fw-semibold text-danger mb-1">รายการเฝ้าระวัง (${failList.length} รายการ):</div>${items}`;
+        const moreText = failList.length > 8 ? `<div class="text-muted">... และอีก ${failList.length - 8} รายการ</div>` : '';
+        alertBox.innerHTML = `<div class="fw-semibold text-danger mb-1">รายการเฝ้าระวังล่าสุด (${failList.length} รายการ):</div>${items}${moreText}`;
       }
     }
 
@@ -1068,9 +1194,11 @@
       const paramKey = document.getElementById('chartParamSelect').value;
       const std = STANDARDS[paramKey] || {};
       const labels = FY_MONTHS.map(m => m.label);
+      const selectedFY = document.getElementById('filterFY').value;
+      const multiFYMode = selectedFY === 'ALL';
 
-      // Group records by SamplingLocation
-      const locMap = {};
+      // แยกเส้นตามจุดเก็บตัวอย่าง (หากเลือกทุกปีงบฯ ให้แยกตามจุดเก็บ + ปีงบฯ เพื่อไม่ให้ทับกัน)
+      const seriesMap = {};
       filteredRecords.forEach(r => {
         const parsed = parseLabValue(r[paramKey]);
         if (!parsed) return;
@@ -1078,39 +1206,42 @@
         const mIdx = FY_MONTHS.findIndex(m => m.code === mCode);
         if (mIdx === -1) return;
 
+        const rFY = r.FiscalYear || calcFiscalYear(r.SamplingDate);
         const loc = r.SamplingLocation || 'ไม่ระบุจุด';
-        if (!locMap[loc]) {
-          locMap[loc] = { values: Array(12).fill(null), raws: Array(12).fill(null) };
+        const seriesKey = multiFYMode ? `${loc} (FY ${rFY})` : loc;
+
+        if (!seriesMap[seriesKey]) {
+          seriesMap[seriesKey] = { values: Array(12).fill(null), raws: Array(12).fill(null) };
         }
-        locMap[loc].values[mIdx] = parsed.value;
-        locMap[loc].raws[mIdx] = parsed.raw;
+        seriesMap[seriesKey].values[mIdx] = parsed.value;
+        seriesMap[seriesKey].raws[mIdx] = parsed.raw;
       });
 
-      const palette = ['#0e7c86', '#e74c3c', '#2980b9', '#f39c12', '#8e44ad', '#27ae60', '#d35400', '#16a085'];
-      const datasets = Object.keys(locMap).map((loc, idx) => {
+      const palette = ['#0e7c86', '#e74c3c', '#2980b9', '#f39c12', '#8e44ad', '#27ae60', '#d35400', '#16a085', '#c0392b', '#2c3e50'];
+      const sortedKeys = Object.keys(seriesMap).sort((a, b) => a.localeCompare(b, 'th'));
+      const datasets = sortedKeys.map((key, idx) => {
         const color = palette[idx % palette.length];
         return {
-          label: loc,
-          data: locMap[loc].values,
-          rawLabels: locMap[loc].raws,
+          label: key,
+          data: seriesMap[key].values,
+          rawLabels: seriesMap[key].raws,
           borderColor: color,
           backgroundColor: color + '22',
-          borderWidth: 2.5,
-          tension: 0.3,
-          pointRadius: 5,
+          borderWidth: 2.3,
+          tension: 0.28,
+          pointRadius: 4.5,
           pointHoverRadius: 7,
           spanGaps: true
         };
       });
 
-      // Standard threshold annotations
       const annotations = {};
       const selectedType = document.getElementById('filterType').value;
       if (paramKey === 'TotalColiform') {
         const limit = (selectedType === 'น้ำดื่ม' || selectedType === 'น้ำประปา') ? std.maxClean : std.maxWastewater;
         annotations.maxLine = createStdLine(limit, `STD < ${limit.toLocaleString()}`);
       } else {
-        if (std.max !== undefined) annotations.maxLine = createStdLine(std.max, `STD Max: ${std.max}`);
+        if (std.max !== undefined) annotations.maxLine = createStdLine(std.max, `STD Max: ${std.max.toLocaleString()}`);
         if (std.min !== undefined) annotations.minLine = createStdLine(std.min, `STD Min: ${std.min}`, '#f39c12');
       }
 
@@ -1123,7 +1254,7 @@
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            legend: { position: 'bottom', labels: { font: { family: 'Prompt', size: 11 } } },
+            legend: { position: 'bottom', labels: { font: { family: 'Prompt', size: 11 }, boxWidth: 14 } },
             tooltip: {
               callbacks: {
                 label: (ctx) => {
@@ -1200,6 +1331,9 @@
         .map(r => {
           const fy = r.FiscalYear || calcFiscalYear(r.SamplingDate);
           const highlight = buildHighlightSummary(r);
+          const specialTag = isSpecialTestRecord(r)
+            ? ` <span class="badge rounded-pill badge-special"><i class="fa-solid fa-star me-1"></i>พิเศษ</span>` : '';
+
           const statusBadge = r.OverallStatus === 'ผ่านมาตรฐาน'
             ? `<span class="badge rounded-pill badge-pass"><i class="fa-solid fa-check me-1"></i>ผ่านมาตรฐาน</span>`
             : r.OverallStatus === 'เกินมาตรฐาน'
@@ -1211,18 +1345,18 @@
               <td><span class="badge bg-light text-dark border">FY ${fy}</span></td>
               <td class="text-nowrap">${escapeHtml(r.SamplingDate)}</td>
               <td class="text-nowrap fw-medium">${escapeHtml(r.AnalysisNo)}</td>
-              <td><span class="badge bg-info bg-opacity-10 text-dark">${escapeHtml(r.SampleType)}</span></td>
+              <td class="text-nowrap"><span class="badge bg-info bg-opacity-10 text-dark">${escapeHtml(r.SampleType)}</span>${specialTag}</td>
               <td>${escapeHtml(r.SamplingLocation)}</td>
               <td class="small">${highlight}</td>
               <td class="text-nowrap">${statusBadge}</td>
               <td class="text-center text-nowrap">
-                <button class="btn btn-sm btn-outline-info py-0 px-2" title="ดูรายละเอียด" onclick="viewDetail('${r.RecordID}')">
+                <button class="btn btn-sm btn-outline-info py-0 px-2" title="ดูรายละเอียด" onclick="viewDetail('${escapeHtml(r.RecordID)}')">
                   <i class="fa-solid fa-eye"></i>
                 </button>
-                <button class="btn btn-sm btn-outline-warning py-0 px-2" title="แก้ไข" onclick="editRecord('${r.RecordID}')">
+                <button class="btn btn-sm btn-outline-warning py-0 px-2" title="แก้ไข" onclick="editRecord('${escapeHtml(r.RecordID)}')">
                   <i class="fa-solid fa-pen"></i>
                 </button>
-                <button class="btn btn-sm btn-outline-danger py-0 px-2" title="ลบ" onclick="deleteRecord('${r.RecordID}')">
+                <button class="btn btn-sm btn-outline-danger py-0 px-2" title="ลบ" onclick="deleteRecord('${escapeHtml(r.RecordID)}')">
                   <i class="fa-solid fa-trash"></i>
                 </button>
               </td>
@@ -1245,11 +1379,17 @@
     }
 
     function buildHighlightSummary(r) {
+      if (r.SampleType === 'Cooling Tower') {
+        return `Legionella spp.: <b>${escapeHtml(r.Legionella || 'ดูหมายเหตุ')}</b>`;
+      }
       if (r.SampleType === 'Wastewater') {
         const parts = [];
         if (r.BOD5) parts.push(`BOD5: <b>${escapeHtml(r.BOD5)}</b>`);
         if (r.pH) parts.push(`pH: <b>${escapeHtml(r.pH)}</b>`);
         if (r.ChlorineResidual) parts.push(`Cl2: <b>${escapeHtml(r.ChlorineResidual)}</b>`);
+        if (r.EColi) parts.push(`E.Coli: <b>${escapeHtml(r.EColi)}</b>`);
+        if (r.HelminthEggs) parts.push(`ไข่หนอนพยาธิ: <b>${escapeHtml(r.HelminthEggs)}</b>`);
+        if (parts.length === 0 && r.Note) parts.push(`<span class="text-muted">${escapeHtml(r.Note)}</span>`);
         if (r.FailedParams) parts.push(`<div class="text-danger mt-1"><i class="fa-solid fa-circle-exclamation me-1"></i>${escapeHtml(r.FailedParams)}</div>`);
         return parts.join(' | ');
       }
@@ -1267,32 +1407,55 @@
       switchView('form');
     }
 
-    function updateFYPreview() {
+    function onSamplingDateChange() {
       const dt = document.getElementById('f_SamplingDate').value;
       const fy = calcFiscalYear(dt);
+      const oldEra = isOldStandardDate(dt);
+      const eraLabel = oldEra ? ' | เกณฑ์ ทส. 2548' : ' | เกณฑ์ ทส. 2567';
       document.getElementById('fyPreviewText').textContent = fy
-        ? `ปีงบประมาณ: FY ${fy} (May ${fy} - Apr ${Number(fy) + 1})`
-        : '';
+        ? `ปีงบฯ: FY ${fy} (May ${fy} - Apr ${Number(fy) + 1})${eraLabel}` : '';
+
+      // ปรับป้ายแสดงค่ามาตรฐาน pH และ TDS ตามวันที่
+      document.getElementById('std_pH').textContent = oldEra ? 'STD: 5.0 - 9.0' : 'STD: 5.5 - 9.0';
+      const type = document.getElementById('f_SampleType').value;
+      if (type === 'Wastewater') {
+        document.getElementById('std_TDS').textContent = oldEra ? 'STD: < 500**' : 'STD: < 1,000**';
+      }
+      evaluateLiveCompliance();
+    }
+
+    function populateFormLocations(type) {
+      const locSelect = document.getElementById('f_SamplingLocationSelect');
+      const currentVal = locSelect.value;
+
+      const locSet = new Set(DEFAULT_LOCATIONS[type] || []);
+      allRecords
+        .filter(r => r.SampleType === type && r.SamplingLocation)
+        .forEach(r => locSet.add(r.SamplingLocation));
+
+      const sortedLocs = Array.from(locSet).sort((a, b) => a.localeCompare(b, 'th'));
+      locSelect.innerHTML = sortedLocs.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('') +
+        `<option value="__CUSTOM__">+ อื่นๆ (ระบุจุดเก็บตัวอย่างเอง)</option>`;
+
+      if (currentVal && [...locSelect.options].some(o => o.value === currentVal)) {
+        locSelect.value = currentVal;
+      }
+      toggleCustomLocation();
     }
 
     function onFormTypeChange() {
       const type = document.getElementById('f_SampleType').value;
+      populateFormLocations(type);
 
-      // Update Location dropdown
-      const locSelect = document.getElementById('f_SamplingLocationSelect');
-      const list = LOCATIONS_BY_TYPE[type] || [];
-      locSelect.innerHTML = list.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('') +
-        `<option value="__CUSTOM__">+ อื่นๆ (ระบุจุดเก็บตัวอย่างเอง)</option>`;
-      toggleCustomLocation();
-
-      // Show/Hide parameters based on SampleType
       document.querySelectorAll('.param-group').forEach(el => {
         const allowed = el.getAttribute('data-types').split(',');
         el.style.display = allowed.includes(type) ? 'block' : 'none';
       });
 
-      // Update dynamic STD labels
-      document.getElementById('std_TDS').textContent = type === 'น้ำดี' ? 'อ้างอิง (mg/L)' : 'STD: < 1,000**';
+      const oldEra = isOldStandardDate(document.getElementById('f_SamplingDate').value);
+      document.getElementById('std_TDS').textContent = type === 'น้ำดี'
+        ? 'อ้างอิง (mg/L)'
+        : (oldEra ? 'STD: < 500**' : 'STD: < 1,000**');
       document.getElementById('std_TotalColiform').textContent = type === 'Wastewater' ? 'STD: < 5,000' : 'STD: < 2.2';
 
       evaluateLiveCompliance();
@@ -1307,7 +1470,12 @@
 
     function evaluateLiveCompliance() {
       const type = document.getElementById('f_SampleType').value;
-      const paramKeys = ['pH', 'BOD5', 'TSS', 'TDS', 'Sulfide', 'TKN', 'OilGrease', 'ChlorineResidual', 'TotalColiform', 'FecalColiform'];
+      const sdate = document.getElementById('f_SamplingDate').value;
+      const paramKeys = [
+        'pH', 'BOD5', 'TSS', 'TDS', 'Sulfide', 'TKN', 'OilGrease',
+        'ChlorineResidual', 'TotalColiform', 'FecalColiform',
+        'EColi', 'HelminthEggs', 'Legionella'
+      ];
       const failed = [];
       let hasAnyValue = false;
 
@@ -1320,14 +1488,13 @@
         card.classList.remove('status-pass', 'status-fail');
         if (msg) msg.innerHTML = '';
 
-        // Skip hidden fields
         if (card.closest('.param-group').style.display === 'none') return;
 
         const val = input.value.trim();
         if (!val) return;
         hasAnyValue = true;
 
-        const res = checkSingleParam(key, val, type);
+        const res = checkSingleParam(key, val, type, sdate);
         if (res.status === 'pass') {
           card.classList.add('status-pass');
           if (msg) msg.innerHTML = `<span class="text-success"><i class="fa-solid fa-check me-1"></i>${res.text}</span>`;
@@ -1406,6 +1573,9 @@
         ChlorineResidual: getValIfVisible('f_ChlorineResidual'),
         TotalColiform: getValIfVisible('f_TotalColiform'),
         FecalColiform: getValIfVisible('f_FecalColiform'),
+        EColi: getValIfVisible('f_EColi'),
+        HelminthEggs: getValIfVisible('f_HelminthEggs'),
+        Legionella: getValIfVisible('f_Legionella'),
         OverallStatus: compliance.overallStatus,
         FailedParams: compliance.failedParams,
         Note: document.getElementById('f_Note').value.trim(),
@@ -1463,7 +1633,7 @@
       document.getElementById('f_SamplingTime').value = '11:00';
       document.getElementById('f_LabName').value = 'บริษัท วอเตอร์ อินเด็กซ์ แอนด์ คอนซัลแทนท์ จำกัด';
       document.getElementById('f_SamplingBy').value = 'อาทิตย์ โพนสงคราม';
-      updateFYPreview();
+      onSamplingDateChange();
       onFormTypeChange();
     }
 
@@ -1474,20 +1644,24 @@
       const r = allRecords.find(x => x.RecordID === recordId);
       if (!r) return;
 
+      const oldEra = isOldStandardDate(r.SamplingDate);
       const paramRows = [
         ['Appearance (ลักษณะ)', r.Appearance, '-'],
-        ['@pH', r.pH ? `${r.pH}${r.TempC ? ' at ' + r.TempC + ' °C' : ''}` : '', '5.5 - 9.0'],
+        ['@pH', r.pH ? `${r.pH}${r.TempC ? ' at ' + r.TempC + ' °C' : ''}` : '', oldEra ? '5.0 - 9.0' : '5.5 - 9.0'],
         ['@BOD5 (mg/L)', r.BOD5, '< 20'],
         ['@Total Suspended Solids (mg/L)', r.TSS, '< 30'],
-        ['@Total Dissolved Solids (mg/L)', r.TDS, r.SampleType === 'Wastewater' ? '< 1,000**' : '-'],
+        ['@Total Dissolved Solids (mg/L)', r.TDS, r.SampleType === 'Wastewater' ? (oldEra ? '< 500**' : '< 1,000**') : '-'],
         ['Sulfide (mg/L)', r.Sulfide, '< 1.0'],
         ['Nitrogen - TKN (mg/L N)', r.TKN, '< 35'],
         ['Oil & Grease (mg/L)', r.OilGrease, '< 20'],
         ['@COD (mg/L)', r.COD, '-'],
         ['Chlorine, Residual (mg/L)', r.ChlorineResidual, '0.5 - 1.0'],
         ['Total Coliform (MPN/100ml)', r.TotalColiform, r.SampleType === 'Wastewater' ? '< 5,000' : '< 2.2'],
-        ['Fecal Coliform (MPN/100ml)', r.FecalColiform, '< 1,000']
-      ].filter(row => row[1] !== '');
+        ['Fecal Coliform (MPN/100ml)', r.FecalColiform, '< 1,000'],
+        ['E. Coli (/100ml) [ตรวจพิเศษ]', r.EColi, '< 1,000'],
+        ['ไข่หนอนพยาธิ (eggs/L) [ตรวจพิเศษ]', r.HelminthEggs, '< 1 (N.D.)'],
+        ['Legionella spp. (CFU/L) [Cooling Tower]', r.Legionella, 'ไม่พบเชื้อ']
+      ].filter(row => row[1] !== '' && row[1] !== undefined);
 
       const html = `
         <div class="row g-2 small mb-3 bg-light p-3 rounded-3">
@@ -1523,7 +1697,9 @@
       if (!r) return;
 
       document.getElementById('f_RecordID').value = r.RecordID;
-      document.getElementById('f_SampleType').value = r.SampleType;
+      document.getElementById('f_SamplingDate').value = r.SamplingDate || '';
+      document.getElementById('f_SampleType').value = r.SampleType || 'Wastewater';
+      onSamplingDateChange();
       onFormTypeChange();
 
       const locSel = document.getElementById('f_SamplingLocationSelect');
@@ -1531,7 +1707,7 @@
         locSel.value = r.SamplingLocation;
       } else {
         locSel.value = '__CUSTOM__';
-        document.getElementById('f_SamplingLocationCustom').value = r.SamplingLocation;
+        document.getElementById('f_SamplingLocationCustom').value = r.SamplingLocation || '';
       }
       toggleCustomLocation();
 
@@ -1539,14 +1715,15 @@
         'AnalysisNo', 'SamplingDate', 'SamplingTime', 'ReceivedDate', 'AnalyticalDate',
         'LabName', 'SamplingMethod', 'SamplingBy', 'SampleStatus', 'Appearance',
         'pH', 'TempC', 'BOD5', 'TSS', 'TDS', 'Sulfide', 'TKN', 'OilGrease',
-        'COD', 'ChlorineResidual', 'TotalColiform', 'FecalColiform', 'Note', 'RecordedBy'
+        'COD', 'ChlorineResidual', 'TotalColiform', 'FecalColiform',
+        'EColi', 'HelminthEggs', 'Legionella', 'Note', 'RecordedBy'
       ];
       fields.forEach(f => {
         const el = document.getElementById('f_' + f);
         if (el) el.value = r[f] || '';
       });
 
-      updateFYPreview();
+      onSamplingDateChange();
       evaluateLiveCompliance();
       document.getElementById('formHeading').innerHTML = `<i class="fa-solid fa-pen-to-square"></i> แก้ไขรายงานผลวิเคราะห์ (${escapeHtml(r.AnalysisNo)})`;
       document.getElementById('btnSubmitForm').innerHTML = `<i class="fa-solid fa-check me-1"></i> อัปเดตข้อมูล`;
@@ -1614,6 +1791,9 @@
         'Chlorine Residual (mg/L)': r.ChlorineResidual,
         'Total Coliform (MPN/100ml)': r.TotalColiform,
         'Fecal Coliform (MPN/100ml)': r.FecalColiform,
+        'E. Coli (/100ml)': r.EColi || '',
+        'ไข่หนอนพยาธิ (eggs/L)': r.HelminthEggs || '',
+        'Legionella spp. (CFU/L)': r.Legionella || '',
         'สถานะมาตรฐาน': r.OverallStatus,
         'ค่าที่เกินเกณฑ์': r.FailedParams,
         'หมายเหตุ': r.Note
@@ -1629,27 +1809,19 @@
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&').replace(/</g, '<')
-        .replace(/>/g, '>').replace(/"/g, '"');
+        .replace(/>/g, '>').replace(/"/g, '"').replace(/'/g, ''');
     }
 
-    // ข้อมูลตัวอย่างจากเอกสารแนบ ต.ค. 2026 (แสดงอัตโนมัติก่อนใส่ GAS_API_URL)
-    function getDemoOct2026Data() {
+    // ข้อมูลตัวอย่าง (แสดงอัตโนมัติก่อนใส่ GAS_API_URL)
+    function getDemoData() {
       const base = {
-        FiscalYear: '2026', SamplingDate: '2026-10-21', SamplingTime: '11:00',
-        ReceivedDate: '2026-10-21', AnalyticalDate: '2026-10-21 - 2026-11-03',
         LabName: 'บริษัท วอเตอร์ อินเด็กซ์ แอนด์ คอนซัลแทนท์ จำกัด',
         SamplingMethod: 'Grab', SamplingBy: 'อาทิตย์ โพนสงคราม', SampleStatus: 'Normal', RecordedBy: 'Demo Data'
       };
       return [
-        { ...base, RecordID: 'DEMO-1', AnalysisNo: '2610-147(1) Rev. 01', SampleType: 'Wastewater', SamplingLocation: 'Effluent อาคารหมอบรัดเลย์', Appearance: 'เหลืองขุ่น', pH: '7.3', TempC: '24.7', BOD5: '36.8', TSS: '19', TDS: '400', Sulfide: '< 0.5', TKN: '26', OilGrease: '7', COD: '108', ChlorineResidual: '0.10', TotalColiform: '4770', FecalColiform: '980', OverallStatus: 'เกินมาตรฐาน', FailedParams: 'BOD5, Chlorine Residual', Note: 'TDS หักลบน้ำประปาแล้ว' },
-        { ...base, RecordID: 'DEMO-2', AnalysisNo: '2610-147(2) Rev. 01', SampleType: 'Wastewater', SamplingLocation: 'Effluent อาคารหมอแวลส์', Appearance: 'ใส', pH: '7.2', TempC: '24.5', BOD5: '7.0', TSS: '< 5', TDS: '572', Sulfide: '< 0.5', TKN: '8', OilGrease: '< 3', COD: '51', ChlorineResidual: '1.0', TotalColiform: '< 1.8', FecalColiform: '< 1.8', OverallStatus: 'ผ่านมาตรฐาน', FailedParams: '', Note: 'TDS หักลบน้ำประปาแล้ว' },
-        { ...base, RecordID: 'DEMO-3', AnalysisNo: '2610-147(3) Rev. 01', SampleType: 'น้ำดี', SamplingLocation: 'ประปา', Appearance: 'ใส', TDS: '120', OverallStatus: 'อ้างอิง', FailedParams: '' },
-        { ...base, RecordID: 'DEMO-4', AnalysisNo: '2610-148 (1) Rev. 01', SampleType: 'น้ำประปา', SamplingLocation: 'อ่างล้างมือ ห้องล้างกล้อง แผนกห้องผ่าตัด อาคารหมอบรัดเลย์ ชั้น 3', Appearance: 'ใส', TotalColiform: '< 1.1', OverallStatus: 'ผ่านมาตรฐาน', FailedParams: '' },
-        { ...base, RecordID: 'DEMO-5', AnalysisNo: '2610-148 (2) Rev. 01', SampleType: 'น้ำประปา', SamplingLocation: 'อ่างล้างมือ แผนกจ่ายกลาง อาคารหมอแวลส์ ชั้นใต้ดิน', Appearance: 'ใส', TotalColiform: '< 1.1', OverallStatus: 'ผ่านมาตรฐาน', FailedParams: '' },
-        { ...base, RecordID: 'DEMO-6', AnalysisNo: '2610-148 (3) Rev. 01', SampleType: 'น้ำดื่ม', SamplingLocation: 'ตู้น้ำดื่ม โถงนั่งรอ แผนก OPD. ศัลยกรรมกระดูก อาคารหมอบรัดเลย์ ชั้น 2', Appearance: 'ใส', TotalColiform: '< 1.1', OverallStatus: 'ผ่านมาตรฐาน', FailedParams: '' },
-        { ...base, RecordID: 'DEMO-7', AnalysisNo: '2610-148 (4) Rev. 01', SampleType: 'น้ำดื่ม', SamplingLocation: 'ตู้น้ำดื่ม โถงทางเดิน แผนก OPD. อายุรกรรม อาคารหมอบรัดเลย์ ชั้น 2', Appearance: 'ใส', TotalColiform: '< 1.1', OverallStatus: 'ผ่านมาตรฐาน', FailedParams: '' },
-        { ...base, RecordID: 'DEMO-8', AnalysisNo: '2610-148 (5) Rev. 01', SampleType: 'น้ำดื่ม', SamplingLocation: 'ตู้น้ำดื่ม แผนกจักษุ อาคารหมอบรัดเลย์ ชั้น 7', Appearance: 'ใส', TotalColiform: '< 1.1', OverallStatus: 'ผ่านมาตรฐาน', FailedParams: '' },
-        { ...base, RecordID: 'DEMO-9', AnalysisNo: '2610-148 (6) Rev. 01', SampleType: 'น้ำดื่ม', SamplingLocation: 'ตู้น้ำดื่ม แผนกแวลส์ 15 อาคารหมอแวลส์ ชั้น 15', Appearance: 'ใส', TotalColiform: '< 1.1', OverallStatus: 'ผ่านมาตรฐาน', FailedParams: '' }
+        { ...base, RecordID: 'DEMO-1', FiscalYear: '2026', SamplingDate: '2026-10-21', SamplingTime: '11:00', AnalysisNo: '2610-147(1) Rev. 01', SampleType: 'Wastewater', SamplingLocation: 'Effluent อาคารหมอบรัดเลย์', Appearance: 'เหลืองขุ่น', pH: '7.3', TempC: '24.7', BOD5: '36.8', TSS: '19', TDS: '400', Sulfide: '< 0.5', TKN: '26', OilGrease: '7', COD: '108', ChlorineResidual: '0.10', TotalColiform: '4770', FecalColiform: '980', OverallStatus: 'เกินมาตรฐาน', FailedParams: 'BOD5, Chlorine Residual', Note: 'TDS หักลบน้ำประปาแล้ว' },
+        { ...base, RecordID: 'DEMO-2', FiscalYear: '2025', SamplingDate: '2026-01-26', SamplingTime: '10:20', AnalysisNo: '2601-173(1) Rev. 01', SampleType: 'Wastewater', SamplingLocation: 'Effluent อาคารหมอแวลส์', Appearance: 'เหลืองใส', EColi: '< 1.8', HelminthEggs: 'N.D.', OverallStatus: 'ผ่านมาตรฐาน', FailedParams: '', Note: 'ตรวจพิเศษ E. Coli และไข่หนอนพยาธิ' },
+        { ...base, RecordID: 'DEMO-3', FiscalYear: '2025', SamplingDate: '2026-01-26', SamplingTime: '10:20', AnalysisNo: '2601-172 (1) Rev. 01', SampleType: 'Cooling Tower', SamplingLocation: 'Cooling Tower', Appearance: 'เหลืองใสตะกอน', Legionella: 'ไม่พบเชื้อ', OverallStatus: 'ผ่านมาตรฐาน', FailedParams: '', Note: 'ตรวจพิเศษ Cooling Tower' }
       ];
     }
   </script>
